@@ -1,0 +1,153 @@
+﻿@model Wipro_CollegeManagementSystem.DTO.CourseDTO
+
+@{
+    ViewData["Title"] = "Update Course Details";
+}
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-image: url('https://images.unsplash.com/photo-1423592707957-3b212afa6733?q=80&w=1932&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); /* Background image */
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        margin: 0;
+        padding: 0;
+        color: #333; /* Default text color */
+    }
+
+    .form-container {
+        background-color: rgba(255, 255, 255, 0.95); /* Slightly transparent white background */
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        padding: 40px;
+        max-width: 600px;
+        margin: 4rem auto;
+    }
+
+    h2 {
+        color: #1e90ff; /* Heading color */
+        text-align: center;
+        margin-bottom: 2rem;
+        font-size: 2.5rem; /* Larger font size for the heading */
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+
+        .form-group label {
+            font-weight: 600;
+            color: #2c3e50; /* Label color */
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem; /* Slightly larger font size for labels */
+        }
+
+    .form-control {
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        padding: 12px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        transition: border-color 0.3s, box-shadow 0.3s;
+        width: 100%;
+        font-size: 1rem; /* Adjust font size */
+    }
+
+        .form-control:focus {
+            border-color: #1e90ff;
+            box-shadow: 0 0 5px rgba(30, 144, 255, 0.3);
+            outline: none;
+        }
+
+        .form-control::placeholder {
+            color: #7f8c8d;
+        }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #1e90ff, #00bfff);
+        border: none;
+        border-radius: 25px;
+        padding: 12px 20px;
+        color: #fff;
+        font-size: 16px;
+        transition: background 0.3s, box-shadow 0.3s;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        text-align: center;
+        display: inline-block;
+        margin-top: 1rem;
+    }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #00bfff, #1e90ff);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+    .btn-secondary {
+        background: #6c757d;
+        border: none;
+        border-radius: 25px;
+        padding: 12px 20px;
+        color: #fff;
+        font-size: 16px;
+        text-align: center;
+        display: inline-block;
+        margin-top: 1rem;
+        margin-left: 0.5rem;
+        transition: background 0.3s, box-shadow 0.3s;
+        text-decoration: none;
+    }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+    .text-danger {
+        color: #e74c3c;
+    }
+</style>
+
+<div class="form-container">
+    <h2>@ViewData["Title"]</h2>
+
+    <form asp-action="Edit">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <div class="form-group">
+            <label asp-for="CourseName">Course Name</label>
+            <input asp-for="CourseName" class="form-control" placeholder="Enter course name" />
+            <span asp-validation-for="CourseName" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="CourseCode">Course Code</label>
+            <input asp-for="CourseCode" class="form-control" placeholder="Enter course code" />
+            <span asp-validation-for="CourseCode" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Description">Description</label>
+            <textarea asp-for="Description" class="form-control" rows="4" placeholder="Enter course description"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Credits">Credits</label>
+            <input asp-for="Credits" class="form-control" placeholder="Enter number of credits" />
+            <span asp-validation-for="Credits" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Department">Department</label>
+            <input asp-for="Department" class="form-control" placeholder="Enter department name" />
+            <span asp-validation-for="Department" class="text-danger"></span>
+        </div>
+
+        <div class="form-group">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <a href="@Url.Action("AdminDashboard", "Home")" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,206 @@
+﻿@model Wipro_CollegeManagementSystem.DTO.FacultyDTO
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section Scripts {
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+}
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-image: url('https://images.unsplash.com/photo-1515603403036-f3d35f75ca52?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); /* Background image */
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        margin: 0;
+        padding: 0;
+        color: #333; /* Default text color */
+    }
+
+    .container {
+        background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent white background */
+        border-radius: 15px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        padding: 40px;
+        margin-top: 5rem;
+        position: relative; /* For absolute positioning of buttons */
+    }
+
+    .card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden; /* Ensure border-radius applies to all content */
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2); /* Enhance card shadow */
+    }
+
+    .card-header {
+        background: linear-gradient(135deg, #1e90ff, #00bfff); /* Gradient background */
+        color: #fff;
+        border-bottom: 2px solid #00bfff;
+        border-radius: 15px 15px 0 0;
+        padding: 20px;
+        text-align: center;
+        position: relative; /* For absolute positioning of buttons */
+    }
+
+    .card-body {
+        padding: 30px;
+    }
+
+        .card-body h4 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+    .list-group-item {
+        border: none;
+        background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent white */
+        margin-bottom: 15px;
+        border-radius: 10px;
+        padding: 20px;
+        transition: background-color 0.3s, box-shadow 0.3s; /* Smooth transitions */
+    }
+
+        .list-group-item:hover {
+            background-color: rgba(255, 255, 255, 1); /* Fully opaque on hover */
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); /* Subtle shadow effect */
+        }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #3498db, #2980b9);
+        border: none;
+        border-radius: 25px;
+        padding: 12px 25px;
+        font-size: 16px;
+        color: #fff;
+        transition: background 0.3s, box-shadow 0.3s;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2980b9, #1f5d8f);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+    .btn-secondary {
+        background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+        border: none;
+        border-radius: 25px;
+        padding: 12px 25px;
+        font-size: 16px;
+        color: #fff;
+        transition: background 0.3s, box-shadow 0.3s;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #7f8c8d, #6c757d);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+    .btn-danger {
+        background: linear-gradient(135deg, #e74c3c, #c0392b);
+        border: none;
+        border-radius: 25px;
+        padding: 12px 25px;
+        font-size: 16px;
+        color: #fff;
+        transition: background 0.3s, box-shadow 0.3s;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+        .btn-danger:hover {
+            background: linear-gradient(135deg, #c0392b, #a93226);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+    .text-muted {
+        color: #7f8c8d;
+    }
+
+    .text-center {
+        text-align: center;
+    }
+
+    .mt-3 {
+        margin-top: 1.5rem !important;
+    }
+
+    /* Button Group Styles */
+    .btn-group {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        display: flex;
+        gap: 10px; /* Space between buttons */
+    }
+
+        .btn-group .btn {
+            padding: 10px 20px; /* Adjust padding */
+            font-size: 14px; /* Adjust font size */
+        }
+
+    /* Ensure buttons inside the card-body are aligned properly */
+    .card-body .btn-primary {
+        margin-left: auto;
+    }
+
+    .list-group-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+        .list-group-item .btn-primary {
+            margin-left: auto;
+        }
+</style>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg">
+                <div class="card-header">
+                    <h2>Welcome, @Model.FullName!</h2>
+
+                    <!-- Buttons for View Schedules and Logout -->
+                    <div class="btn-group">
+                        <a href="@Url.Action("GetSchedulesByFaculty", "Faculty", new { facultyId = Model.FacultyId })" class="btn btn-secondary">View Class Schedules</a>
+                        <a href="@Url.Action("FacultyLogout", "Login")" class="btn btn-danger">Logout</a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <h4 class="text-muted">Details</h4>
+                        <p><strong>Name:</strong> @Model.FullName</p>
+                        <p><strong>Email:</strong> @Model.Email</p>
+                        <p><strong>Department:</strong> @Model.Department</p>
+                    </div>
+
+                    <h4 class="text-muted">Courses You Are Teaching</h4>
+                    <ul class="list-group mb-4">
+                        @if (Model.CoursesTeachingDetails != null && Model.CoursesTeachingDetails.Any())
+                        {
+                            @foreach (var course in Model.CoursesTeachingDetails)
+                            {
+                                <li class="list-group-item">
+                                    <span>@course.CourseName</span>
+                                    <a href="@Url.Action("ManageGrades", "Faculty", new { courseId = course.Id })" class="btn btn-primary btn-sm">Manage Grades</a>
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <li class="list-group-item text-center">You are not teaching any courses at the moment.</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

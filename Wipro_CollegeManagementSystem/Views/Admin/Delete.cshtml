@@ -1,0 +1,158 @@
+﻿@model Domain.Models.Admin
+
+@{
+    ViewBag.Title = "Delete Admin";
+}
+
+<section class="container mt-5">
+    <h2 class="text-center">Delete Admin</h2>
+
+    <h3 class="text-center mt-3">Are you sure you want to delete this admin?</h3>
+
+    <div class="card mt-4">
+        <div class="card-header">
+            <h3>@Model.AdminName</h3>
+        </div>
+        <div class="card-body">
+            <div class="admin-info">
+                <div class="info-row">
+                    <strong>Admin ID:</strong> <span>@Model.AdminId</span>
+                </div>
+                <div class="info-row">
+                    <strong>Name:</strong> <span>@Model.AdminName</span>
+                </div>
+                <div class="info-row">
+                    <strong>Email:</strong> <span>@Model.Email</span>
+                </div>
+                <div class="info-row">
+                    <strong>Phone Number:</strong> <span>@Model.ContactNo</span>
+                </div>
+                <div class="info-row">
+                    <strong>Address:</strong> <span>@Model.Address</span>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-center">
+            <!-- Hidden field for AdminId -->
+            @using (Html.BeginForm("DeleteConfirmed", "Admin", new { id = Model.AdminId }, FormMethod.Post))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(model => model.AdminId)
+                <input type="submit" value="Delete" class="btn btn-danger" />
+                <a href="@Url.Action("Index", "Admin")" class="btn btn-secondary">Cancel</a>
+            }
+        </div>
+    </div>
+</section>
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-image: url('https://images.unsplash.com/photo-1492551557933-34265f7af79e?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); /* Background image */
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        margin: 0;
+        padding: 0;
+        color: #333; /* Default text color */
+    }
+
+    .container {
+        padding: 2rem;
+        max-width: 800px; /* Constrain width for better appearance */
+        margin: auto; /* Center container */
+    }
+
+    h2 {
+        margin-top: 2rem;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #1e90ff; /* Heading color */
+    }
+
+    h3 {
+        font-size: 1.5rem;
+        font-weight: 500;
+        color: #fff; /* Sub-heading color */
+    }
+
+    .card {
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        background: rgba(255, 255, 255, 0.95); /* Slightly transparent background */
+    }
+
+    .card-header {
+        background-color: #1e90ff; /* Solid blue background */
+        color: #fff; /* White text */
+        padding: 2rem; /* Increased padding for larger header */
+        text-align: center;
+    }
+
+        .card-header h3 {
+            font-size: 2.5rem; /* Larger font size for name */
+            margin: 0; /* Remove default margin */
+        }
+
+    .card-body {
+        padding: 2rem;
+    }
+
+    .admin-info {
+        font-size: 1rem; /* Adjusted font size for a more compact look */
+        color: #555;
+    }
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem 0; /* Padding for spacing between rows */
+        border-bottom: 1px solid #eee; /* Light border for separation */
+    }
+
+        .info-row strong {
+            flex: 0 0 150px; /* Fixed width for labels */
+            text-align: left; /* Align text to the left */
+        }
+
+        .info-row span {
+            flex: 1; /* Take remaining space for values */
+            text-align: left; /* Align text to the left */
+        }
+
+    .card-footer {
+        padding: 1rem;
+        background: rgba(0, 0, 0, 0.05); /* Light background for footer */
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 25px;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 0.3s, box-shadow 0.3s;
+        margin: 0 5px; /* Space between buttons */
+    }
+
+    .btn-danger {
+        background-color: #dc3545;
+        color: #fff;
+        border: none;
+    }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        color: #fff;
+        border: none;
+    }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+</style>

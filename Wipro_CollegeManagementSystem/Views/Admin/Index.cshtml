@@ -1,0 +1,158 @@
+﻿@model IEnumerable<Domain.Models.Admin>
+
+@{
+    ViewBag.Title = "Admin List";
+}
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-image: url('https://images.unsplash.com/photo-1492892132812-a00a8b245c45?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        background-color: rgba(255, 255, 255, 0.9); /* Slightly transparent white background for readability */
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        padding: 20px;
+        margin: 20px auto;
+        max-width: 100%;
+    }
+
+    h2 {
+        color: #1e90ff; /* Heading color */
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .table {
+        width: 100%;
+        margin-bottom: 20px;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+        .table thead th {
+            background-color: #343a40; /* Dark background for header */
+            color: #fff; /* White text for header */
+            text-align: center;
+            padding: 12px;
+        }
+
+        .table tbody td {
+            text-align: center;
+            padding: 12px;
+            vertical-align: middle;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f8f9fa; /* Light gray background on hover */
+        }
+
+    .btn {
+        border-radius: 25px;
+        padding: 8px 15px;
+        font-size: 14px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        margin: 0 5px;
+    }
+
+    .btn-info {
+        background-color: #17a2b8;
+        color: #fff;
+        border: none;
+    }
+
+        .btn-info:hover {
+            background-color: #138496;
+        }
+
+    .btn-warning {
+        background-color: #ffc107;
+        color: #212529;
+        border: none;
+    }
+
+        .btn-warning:hover {
+            background-color: #e0a800;
+        }
+
+    .btn-danger {
+        background-color: #dc3545;
+        color: #fff;
+        border: none;
+    }
+
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+
+    .card-footer {
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    .alert-warning {
+        color: #856404;
+        background-color: #fff3cd;
+        border-color: #ffeeba;
+    }
+
+        .alert-warning p {
+            margin: 0;
+        }
+</style>
+
+<div class="container">
+    <h2>List Of Admins</h2>
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover table-bordered">
+                <thead>
+                    <tr>
+                        <th scope="col">Admin ID</th>
+                        <th scope="col">Admin Name</th>
+                        <th scope="col">Email</th>
+                        <th scope="col">Phone Number</th>
+                        <th scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var admin in Model)
+                    {
+                        <tr>
+                            <td>@admin.AdminId</td>
+                            <td>@admin.AdminName</td>
+                            <td>@admin.Email</td>
+                            <td>@admin.ContactNo</td>
+                            <td>
+                                <a href="@Url.Action("Details", "Admin", new { id = admin.AdminId })" class="btn btn-info btn-sm">Details</a>
+                                <a href="@Url.Action("Edit", "Admin", new { id = admin.AdminId })" class="btn btn-warning btn-sm">Edit</a>
+                                <a href="@Url.Action("Delete", "Admin", new { id = admin.AdminId })" class="btn btn-danger btn-sm">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer">
+            <a href="@Url.Action("AdminDashboard", "Home")" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-warning text-center">
+            <p>No admins found.</p>
+        </div>
+    }
+</div>
